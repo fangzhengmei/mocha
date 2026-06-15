@@ -1,0 +1,1 @@
+给 mocha 加一个新的 lifecycle hook：`beforeAllOnce(name, fn)`。无论被多少 describe 调用，相同 `name` 在进程内只跑一次；如果 fn 抛错，所有依赖这个 name 的 suite 都被 skip 并标记原因。注册到 BDD interface 全局。再写一个 spec 验证：a / b / c 三个 describe 调同名 `boot`，boot 只跑一次；把 boot 切换到抛错版本，三个 suite 都 skip。

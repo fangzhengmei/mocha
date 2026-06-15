@@ -62,4 +62,49 @@ describe("hooks", function () {
       done();
     });
   });
+
+  describe("beforeAllOnce", function () {
+    it("should run the hook only once across multiple suites", function (done) {
+      runMocha(
+        "hooks/before-all-once.fixture.js",
+        args,
+        function (err, res) {
+          if (err) {
+            return done(err);
+          }
+
+          assert.strictEqual(res.passing, 3);
+          assert.strictEqual(res.failing, 0);
+
+          var bootCalls = res.output.match(/boot called/g);
+          assert.strictEqual(bootCalls.length, 1);
+
+          done();
+        }
+      );
+    });
+
+    it("should fail all suites when the hook throws", function (done) {
+      runMocha(
+        "hooks/before-all-once.fixture.js",
+        args,
+        function (err, res) {
+          if (err) {
+            return done(err);
+          }
+
+          assert.strictEqual(res.passing, 0);
+          assert.strictEqual(res.failing, 3);
+          assert.ok(res.output.includes("boot failure"));
+
+          done();
+        },
+        {
+          env: Object.assign({}, process.env, {
+            BEFORE_ALL_ONCE_THROW: "true",
+          }),
+        }
+      );
+    });
+  });
 });

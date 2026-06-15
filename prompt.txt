@@ -1,0 +1,1 @@
+给 mocha 加一个新 CLI flag：`--bail-on-fail-rate <rate>`，rate 取值 0 到 1 之间。跑完任意一个 test 后，如果已完成 test 总数 ≥ 10 且失败率 > rate，立即停止并打印当前 stats。要跟现有 `--bail`（首次失败即停）共存：两者都开时，哪个条件先触发哪个生效。

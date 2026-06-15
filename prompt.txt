@@ -1,0 +1,1 @@
+跑大套件时想知道哪些 test 最慢。给 mocha 加一个内置 reporter，名字叫 `slowest`：跑完后输出耗时 Top N（默认 20）的 test，按毫秒倒序打到 stdout，并写一份 `slowest.json` 到当前工作目录。N 通过 `--reporter-options topN=10` 改。

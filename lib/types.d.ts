@@ -23,6 +23,9 @@ export interface MochaOptions {
   /** Bail after first test failure? */
   bail?: boolean;
 
+  /** Abort when fail rate exceeds this threshold (0-1), requires >= 10 tests */
+  bailOnFailRate?: number;
+
   /** Check for global variable leaks? */
   checkLeaks?: boolean;
 

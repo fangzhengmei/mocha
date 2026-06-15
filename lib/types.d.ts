@@ -68,6 +68,12 @@ export interface MochaOptions {
   /** Invert test filter matches? */
   invert?: boolean;
 
+  /** Only run tests with at least one of these tags. */
+  includeTag?: string[];
+
+  /** Skip tests with any of these tags. */
+  excludeTag?: string[];
+
   /** Disable syntax highlighting? */
   noHighlighting?: boolean;
 

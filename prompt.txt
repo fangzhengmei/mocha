@@ -1,0 +1,1 @@
+让 `it(title, options, fn)` 支持 `options.tags`（字符串数组），对应 CLI 加 `--include-tag <tag>` 和 `--exclude-tag <tag>`，两个 flag 都可以多次传。filter 必须在 test 收集阶段过滤掉，跳过的 test 不进 stats。
